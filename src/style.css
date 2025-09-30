@@ -1,0 +1,163 @@
+/* src/style.css */
+@import "tailwindcss";
+
+/* 自定义CSS变量 */
+:root {
+  --color-primary: #165DFF;
+  --color-secondary: #0FC6C2;
+  --color-success: #00B42A;
+  --color-warning: #FF7D00;
+  --color-danger: #F53F3F;
+  --color-info: #86909C;
+  --color-dark: #1D2129;
+  --color-light: #F2F3F5;
+}
+
+/* 确保颜色类正确工作 */
+.text-primary { color: var(--color-primary) !important; }
+.text-secondary { color: var(--color-secondary) !important; }
+.text-success { color: var(--color-success) !important; }
+.text-warning { color: var(--color-warning) !important; }
+.text-danger { color: var(--color-danger) !important; }
+
+.bg-primary { background-color: var(--color-primary) !important; }
+.bg-secondary { background-color: var(--color-secondary) !important; }
+.bg-success { background-color: var(--color-success) !important; }
+.bg-warning { background-color: var(--color-warning) !important; }
+.bg-danger { background-color: var(--color-danger) !important; }
+
+.bg-primary\/10 { background-color: rgba(22, 93, 255, 0.1) !important; }
+.bg-secondary\/10 { background-color: rgba(15, 198, 194, 0.1) !important; }
+.bg-success\/10 { background-color: rgba(0, 180, 42, 0.1) !important; }
+.bg-warning\/10 { background-color: rgba(255, 125, 0, 0.1) !important; }
+.bg-danger\/10 { background-color: rgba(245, 63, 63, 0.1) !important; }
+
+.border-primary { border-color: var(--color-primary) !important; }
+.hover\:bg-primary\/90:hover { background-color: rgba(22, 93, 255, 0.9) !important; }
+.hover\:text-primary:hover { color: var(--color-primary) !important; }
+.hover\:text-success:hover { color: var(--color-success) !important; }
+.hover\:text-danger:hover { color: var(--color-danger) !important; }
+.hover\:border-primary:hover { border-color: var(--color-primary) !important; }
+
+/* Focus styles */
+.focus\:ring-primary\/30:focus { 
+  box-shadow: 0 0 0 3px rgba(22, 93, 255, 0.3) !important; 
+}
+
+.focus\:ring-2:focus { 
+  box-shadow: 0 0 0 2px rgba(22, 93, 255, 0.2) !important; 
+}
+
+/* 全局强制隐藏滚动条 */
+html, body {
+  overflow-x: hidden !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+input::placeholder {
+  color: #999;
+  opacity: 1;
+  font-style: italic;
+  font-weight: 500;
+}
+/* 隐藏所有元素的滚动条 */
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+
+@layer utilities {
+    .content-auto {
+      content-visibility: auto;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .animate-pulse-slow {
+      animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    .animate-flash {
+      animation: flash 1s ease-in-out infinite alternate;
+    }
+    @keyframes flash {
+      from { opacity: 1; }
+      to { opacity: 0.3; }
+    }
+    .text-shadow {
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .bg-grid {
+      background-image: linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .camera-placeholder {
+      background: linear-gradient(135deg, #f0f2f5 0%, #e6e9ec 100%);
+    }
+    .slide-up {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: slideUp 0.5s ease forwards;
+    }
+    .scale-on-hover {
+      transition: transform 0.3s ease;
+    }
+    .scale-on-hover:hover {
+      transform: scale(1.02);
+    }
+    .table-row {
+      transition: all 0.3s ease;
+    }
+    .table-row:hover {
+      background-color: rgba(22, 93, 255, 0.05);
+    }
+    .user-avatar {
+      transition: all 0.3s ease;
+    }
+    .table-row:hover .user-avatar {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(22, 93, 255, 0.2);
+    }
+    .role-badge {
+      transition: all 0.3s ease;
+    }
+    .table-row:hover .role-badge {
+      transform: translateY(-2px);
+    }
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+  }
